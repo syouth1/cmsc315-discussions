@@ -1,3 +1,4 @@
+
 """
 ===========================================================
 UNIT 7 DISCUSSION: SORTING ALGORITHMS (BUBBLE SORT VS MERGE SORT)
@@ -28,7 +29,24 @@ def bubble_sort(lst):
     - Add meaningful comments.
 
     """
-    pass
+    # Create a copy so the original list remains unchanged.
+    sorted_list = lst.copy()
+
+    # Compare adjacent elements and move larger values toward the end.
+    for i in range(len(sorted_list)):
+        swapped = False
+
+        for j in range(len(sorted_list) - i - 1):
+            # Swap adjacent elements if they are out of order.
+            if sorted_list[j] > sorted_list[j + 1]:
+                sorted_list[j], sorted_list[j + 1] = sorted_list[j + 1], sorted_list[j]
+                swapped = True
+
+        # Stop early if no swaps occurred during the pass.
+        if not swapped:
+            break
+
+    return sorted_list
 
 
 def merge_sort(lst):
@@ -45,7 +63,21 @@ def merge_sort(lst):
     - Add meaningful comments.
 
     """
-    pass
+    # A list containing zero or one element is already sorted.
+    if len(lst) <= 1:
+        return lst.copy()
+
+    # Divide the list into two smaller halves.
+    middle = len(lst) // 2
+    left_half = lst[:middle]
+    right_half = lst[middle:]
+
+    # Recursively sort both halves.
+    sorted_left = merge_sort(left_half)
+    sorted_right = merge_sort(right_half)
+
+    # Combine both sorted halves into one sorted list.
+    return merge(sorted_left, sorted_right)
 
 
 def merge(left, right):
@@ -60,7 +92,25 @@ def merge(left, right):
     - Return the merged sorted list.
     - Add meaningful comments.
     """
-    pass
+    merged_list = []
+    left_index = 0
+    right_index = 0
+
+    # Compare the first available values from both lists.
+    while left_index < len(left) and right_index < len(right):
+        if left[left_index] <= right[right_index]:
+            # Select the left value first to maintain stability.
+            merged_list.append(left[left_index])
+            left_index += 1
+        else:
+            merged_list.append(right[right_index])
+            right_index += 1
+
+    # Append any remaining values from either list.
+    merged_list.extend(left[left_index:])
+    merged_list.extend(right[right_index:])
+
+    return merged_list
 
 
 def main():
@@ -78,7 +128,18 @@ def main():
     # 5. Clearly label and display all results.
 
     print("\n=== DATASET #1 ===")
-    print("TODO: Create an unsorted dataset and test both sorting algorithms.")
+
+    # Create the first unsorted dataset.
+    dataset1 = [45, 12, 89, 23, 5, 67, 34, 10]
+
+    print("Original List:", dataset1)
+
+    # Sort the dataset using both algorithms.
+    bubble_result1 = bubble_sort(dataset1)
+    merge_result1 = merge_sort(dataset1)
+
+    print("Bubble Sort Result:", bubble_result1)
+    print("Merge Sort Result:", merge_result1)
 
     # ===============================
     # TODO (Student): DATASET #2
@@ -91,7 +152,22 @@ def main():
     # 4. Compare the results.
 
     print("\n=== DATASET #2 ===")
-    print("TODO: Create a second dataset and compare sorting results.")
+
+    # Create a second dataset with different values.
+    dataset2 = [91, 42, 76, 18, 63, 29, 84, 7]
+
+    print("Original List:", dataset2)
+
+    # Sort the second dataset using both algorithms.
+    bubble_result2 = bubble_sort(dataset2)
+    merge_result2 = merge_sort(dataset2)
+
+    print("Bubble Sort Result:", bubble_result2)
+    print("Merge Sort Result:", merge_result2)
+
+    # Compare the results to confirm both algorithms agree.
+    print("Do both algorithms produce the same result?",
+          bubble_result2 == merge_result2)
 
     # ===============================
     # TODO (Student): EDGE CASES
@@ -109,9 +185,30 @@ def main():
     # Explain what happens in each case.
 
     print("\n=== EDGE CASE TESTS ===")
-    print("TODO: Demonstrate and explain edge cases.")
 
+    # Test an empty list. Both algorithms should return an empty list.
+    empty_list = []
+    print("\nEmpty List:", empty_list)
+    print("Bubble Sort:", bubble_sort(empty_list))
+    print("Merge Sort:", merge_sort(empty_list))
 
+    # Test an already sorted list. Both algorithms should preserve its order.
+    sorted_list = [10, 20, 30, 40, 50]
+    print("\nAlready Sorted List:", sorted_list)
+    print("Bubble Sort:", bubble_sort(sorted_list))
+    print("Merge Sort:", merge_sort(sorted_list))
+
+    # Test a list containing duplicate values.
+    duplicate_list = [5, 2, 8, 2, 5, 1]
+    print("\nList with Duplicate Values:", duplicate_list)
+    print("Bubble Sort:", bubble_sort(duplicate_list))
+    print("Merge Sort:", merge_sort(duplicate_list))
+
+    # Test a reverse-sorted list.
+    reverse_list = [9, 7, 5, 3, 1]
+    print("\nReverse-Sorted List:", reverse_list)
+    print("Bubble Sort:", bubble_sort(reverse_list))
+    print("Merge Sort:", merge_sort(reverse_list))
 
 
 if __name__ == "__main__":
