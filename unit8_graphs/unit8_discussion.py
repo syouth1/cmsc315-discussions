@@ -33,7 +33,37 @@ def bfs(graph, start):
     - How BFS differs from depth-first traversal.
     """
 
-    pass
+    # Check whether the graph is empty or the starting node is missing.
+    if not graph or start not in graph:
+        return []
+
+    # Create a queue containing the starting node.
+    # A queue follows FIFO (First In, First Out), which allows BFS
+    # to visit nodes in the order they are discovered.
+    queue = deque([start])
+
+    # Keep track of visited nodes to prevent duplicate visits.
+    visited = {start}
+
+    # Store the order in which nodes are visited.
+    traversal_order = []
+
+    while queue:
+        # Remove the first node from the queue.
+        current = queue.popleft()
+        traversal_order.append(current)
+
+        # Add unvisited neighbors to the queue.
+        # This allows BFS to visit immediate neighbors before
+        # exploring nodes at the next level.
+        for neighbor in graph.get(current, []):
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+
+    # BFS explores nodes level by level, while DFS explores
+    # one path as deeply as possible before backtracking.
+    return traversal_order
 
 
 def main():
@@ -50,8 +80,23 @@ def main():
     # 4. Clearly display the graph structure.
     # 5. Use comments to explain what the nodes and edges represent.
 
+    # Each node represents a movie in a streaming platform.
+    # Each edge represents a connection between movies with similar
+    # genres, themes, or viewer preferences.
+    graph = {
+        "Inception": ["Interstellar", "The Matrix"],
+        "Interstellar": ["Inception", "Arrival", "Dune"],
+        "The Matrix": ["Inception", "Blade Runner"],
+        "Arrival": ["Interstellar", "Dune"],
+        "Dune": ["Interstellar", "Arrival", "Blade Runner"],
+        "Blade Runner": ["The Matrix", "Dune"]
+    }
+
     print("\n=== GRAPH STRUCTURE ===")
-    print("TODO: Create and display a graph.")
+
+    # Display each movie and its connected movies.
+    for movie, connections in graph.items():
+        print(f"{movie}: {connections}")
 
     # ===============================
     # TODO (Student): BFS TRAVERSAL
@@ -66,7 +111,31 @@ def main():
     #    and demonstrate the updated traversal.
 
     print("\n=== BFS TRAVERSAL ===")
-    print("TODO: Perform and explain BFS traversal.")
+
+    # Start BFS at Inception.
+    # BFS first visits Inception's immediate neighbors before
+    # moving to the next level of connected movies.
+    start_node = "Inception"
+    traversal_order = bfs(graph, start_node)
+
+    print(f"Starting Node: {start_node}")
+    print(f"BFS Traversal Order: {traversal_order}")
+
+    # Add a new movie and connect it to two existing movies.
+    # This demonstrates how additional connections can expand the graph.
+    graph["Everything Everywhere All at Once"] = ["Dune", "Blade Runner"]
+    graph["Dune"].append("Everything Everywhere All at Once")
+    graph["Blade Runner"].append("Everything Everywhere All at Once")
+
+    print("\n=== UPDATED GRAPH ===")
+
+    # Display the updated graph structure.
+    for movie, connections in graph.items():
+        print(f"{movie}: {connections}")
+
+    # Perform BFS again to show the effect of adding the new movie.
+    updated_traversal = bfs(graph, start_node)
+    print(f"Updated BFS Traversal Order: {updated_traversal}")
 
     # ===============================
     # TODO (Student): EDGE CASES
@@ -84,8 +153,30 @@ def main():
     # Explain what happens in each case.
 
     print("\n=== EDGE CASE TESTS ===")
-    print("TODO: Demonstrate and explain edge cases.")
 
+    # Edge Case 1: Start BFS from a different node.
+    # The traversal order changes because BFS starts from Dune instead.
+    different_start = "Dune"
+    print(f"\nStarting from a different node: {different_start}")
+    print(f"Traversal Order: {bfs(graph, different_start)}")
+
+    # Edge Case 2: Use a starting node that does not exist.
+    # BFS safely returns an empty list instead of producing an error.
+    missing_start = "Unknown Movie"
+    print(f"\nTesting a missing starting node: {missing_start}")
+    print(f"Traversal Order: {bfs(graph, missing_start)}")
+
+    # Edge Case 3: Test an empty graph.
+    # Since there are no nodes to visit, BFS returns an empty list.
+    empty_graph = {}
+    print("\nTesting an empty graph:")
+    print(f"Traversal Order: {bfs(empty_graph, 'Inception')}")
+
+    # Edge Case 4: Test a graph containing only one node.
+    # BFS visits the single starting node and then stops.
+    single_node_graph = {"Inception": []}
+    print("\nTesting a graph with only one node:")
+    print(f"Traversal Order: {bfs(single_node_graph, 'Inception')}")
 
 
 if __name__ == "__main__":
